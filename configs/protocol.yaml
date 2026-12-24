@@ -1,0 +1,184 @@
+# The protocol of the paper, written by `python -m ddxkb.freeze`. Never edit it by hand.
+selected:
+  path: results/validation/selected.json
+  sha256: b471a171d9752700a259f34c2d43f165fb5644b3432785a61ec6ecab19dcdf42
+evaluation_set: T
+manifests:
+  T: 88359a7e5904e9dd2e8121400986af0a9924929f8f3d546cc856c75ea25bdf10
+  T-dedup: dd85873358857d335023585d367e1efed8cb7877618e99ca03254dffae3a083f
+  T-streambench: 3977ce1c248daa40046e71c2effe11bb7774551b1c5bf14239150b140ccd4113
+subsets:
+  T-dedup:
+    available: true
+    n: 132540
+    rule: T rows whose (age, sex, initial evidence, set of evidence items) is in no
+      train row
+  T-streambench:
+    available: true
+    n: 1764
+    rule: the T row equal to each StreamBench test row in input, pathology and differential
+data:
+  data/ddxplus/release_conditions.json: 0e934757b62b8b19b8db2d902a0297ce12c4473a24f9e48f5f3e5d3e5e0d7ac4
+  data/ddxplus/release_evidences.json: cf1eec3835524a35ff63a20b60ceb60d60b5a4c81d346753f030230ff8c59b77
+  data/ddxplus/release_train_patients.csv: 1bb2376feefa2d703123c4b29ce80f9ebab12211d0422490d1015c85ae4388f9
+budgets:
+- 5
+- 10
+- 15
+- 20
+- 30
+constants:
+  max_il: 31
+  hierarchy: none
+  sensitivity_hierarchy: implicit
+  tau: 0.99
+  sensitivity_taus:
+  - 0.9
+  - 0.95
+  - 0.99
+  - 0.999
+  p2_lambda: 1.0
+  min_gain: 1.0e-06
+  eig_tie_atol: 1.0e-12
+  tie_rtol: 1.0e-09
+  postprocess_mass: 0.01
+  severe_below: 3
+  official_disease_order:
+  - Anaphylaxie
+  - Angine instable
+  - Angine stable
+  - Anémie
+  - Asthme exacerbé ou bronchospasme
+  - Attaque de panique
+  - Bronchiectasies
+  - Bronchiolite
+  - Bronchite
+  - Chagas
+  - Coqueluche
+  - Céphalée en grappe
+  - Ebola
+  - Embolie pulmonaire
+  - Exacerbation aigue de MPOC et/ou surinfection associée
+  - Fibrillation auriculaire/Flutter auriculaire
+  - Fracture de côte spontanée
+  - Hernie inguinale
+  - IVRS ou virémie
+  - Laryngite aigue
+  - Laryngo-trachéo-bronchite (Croup)
+  - Laryngospasme
+  - Lupus érythémateux disséminé (LED)
+  - Myasthénie grave
+  - Myocardite
+  - Néoplasie du pancréas
+  - OAP/Surcharge pulmonaire
+  - Oedème localisé ou généralisé sans atteinte pulmonaire associée
+  - Otite moyenne aigue (OMA)
+  - Pharyngite virale
+  - Pneumonie
+  - Pneumothorax spontané
+  - Possible NSTEMI / STEMI
+  - Possible influenza ou syndrome virémique typique
+  - Péricardite
+  - RGO
+  - Rhinite allergique
+  - Rhinosinusite aigue
+  - Rhinosinusite chronique
+  - Réaction dystonique aïgue
+  - Sarcoïdose
+  - Scombroïde
+  - Syndrome de Boerhaave
+  - Syndrome de Guillain-Barré
+  - TSVP
+  - Tuberculose
+  - VIH (Primo-infection)
+  - néoplasie pulmonaire
+  - Épiglottite
+  age_bin_edges:
+  - 1
+  - 5
+  - 15
+  - 30
+  - 45
+  - 60
+  - 75
+  bootstrap:
+    b: 2000
+    seed: 0
+  p1_wider:
+    alpha:
+    - 0.1
+    - 0.9
+    eps:
+    - 0.1
+    - 1.0e-05
+  ladder:
+  - - P2-binary
+    - P1
+  - - P2-binary-agesex
+    - P2-binary
+  - - P2-value
+    - P2-binary
+  - - P2-value-agesex
+    - P2-value
+  - - B-BED
+    - P2-value
+  a2_prior_lambda: 1.0
+  a3_epsilons:
+  - 0.1
+  - 0.01
+  - 0.001
+  - 0.0001
+  - 1.0e-06
+  - 1.0e-09
+  a4_hierarchies:
+  - implicit
+  - parent_first
+  - no_children
+  b2_seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  bed:
+    stats: reference/casande_bed/ddxplus_bed_stats_4.json
+    stats_sha256: 84e781b350800eb8a2087c5749e0d1eb07d81a4e8a50ddffcab3e06e70df533c
+    unseen: 1.0e-07
+    stop_utility: 0.01
+    max_questions: 30
+    utility_tie_atol: 1.0e-14
+    reported:
+      gtpa1: 0.9947
+      il: 5.47
+environment:
+  python: 3.12.3
+  numpy: 2.5.4
+  pandas: 3.0.6
+  numpy_simd:
+  - X86_V3
+P1:
+  alpha: 0.5
+  eps: 0.0001
+  tau: 0.99
+P2:
+  P2-binary:
+    mode: binary
+    age_sex: false
+    lam: 1.0
+    tau: 0.99
+  P2-binary-agesex:
+    mode: binary
+    age_sex: true
+    lam: 1.0
+    tau: 0.99
+  P2-value:
+    mode: value
+    age_sex: false
+    lam: 1.0
+    tau: 0.99
+  P2-value-agesex:
+    mode: value
+    age_sex: true
+    lam: 1.0
+    tau: 0.99
+config_sha256: e2ced91e47716f6358b499717af201966aea70d63ab46c8a17b69f34b80e12fb

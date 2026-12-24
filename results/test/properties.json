@@ -1,0 +1,220 @@
+{
+ "set": "T",
+ "n": 134529,
+ "outside_support": 0,
+ "unique": {
+  "count": 124307,
+  "share": 0.924016383084688
+ },
+ "unique_recorded": {
+  "count": 124397,
+  "share": 0.9246853838205888
+ },
+ "definitions": {
+  "outside_support": "patients with a positive evidence off their disease's list (default values absent)",
+  "unique": "the gold disease is the only one whose list holds every positive evidence (main figure)",
+  "unique_recorded": "the same over every recorded code whatever its value"
+ },
+ "provenance": {
+  "stage": "eval T",
+  "split": "T",
+  "n_patients": 134529,
+  "inputs": {
+   "data/ddxplus/release_conditions.json": "0e934757b62b8b19b8db2d902a0297ce12c4473a24f9e48f5f3e5d3e5e0d7ac4",
+   "data/ddxplus/release_evidences.json": "cf1eec3835524a35ff63a20b60ceb60d60b5a4c81d346753f030230ff8c59b77",
+   "data/ddxplus/release_test_patients.csv": "c44c346ed6af1e097c36957b1145aaae8ba3f8f7e94a221f511b76d676a111ef",
+   "data/ddxplus/release_train_patients.csv": "1bb2376feefa2d703123c4b29ce80f9ebab12211d0422490d1015c85ae4388f9",
+   "manifests/T-dedup.json": "dd85873358857d335023585d367e1efed8cb7877618e99ca03254dffae3a083f",
+   "manifests/T-streambench.json": "3977ce1c248daa40046e71c2effe11bb7774551b1c5bf14239150b140ccd4113",
+   "manifests/T.json": "88359a7e5904e9dd2e8121400986af0a9924929f8f3d546cc856c75ea25bdf10",
+   "reference/casande_bed/ddxplus_bed_stats_4.json": "84e781b350800eb8a2087c5749e0d1eb07d81a4e8a50ddffcab3e06e70df533c"
+  },
+  "train_rows": 1025602,
+  "environment": {
+   "python": "3.12.3",
+   "numpy": "2.5.4",
+   "pandas": "3.0.6",
+   "numpy_simd": [
+    "X86_V3"
+   ]
+  },
+  "workers": 20,
+  "started_utc": "2026-11-15T20:32:55+00:00",
+  "elapsed_s": 2047.0,
+  "timings": [
+   {
+    "run": "P1",
+    "seconds": 29.43,
+    "failures": 0
+   },
+   {
+    "run": "train counts",
+    "seconds": 37.93
+   },
+   {
+    "run": "P2-binary",
+    "seconds": 29.99,
+    "failures": 0
+   },
+   {
+    "run": "P2-binary-agesex",
+    "seconds": 29.86,
+    "failures": 0
+   },
+   {
+    "run": "P2-value",
+    "seconds": 40.45,
+    "failures": 0
+   },
+   {
+    "run": "P2-value-agesex",
+    "seconds": 40.38,
+    "failures": 0
+   },
+   {
+    "run": "B0 most frequent",
+    "seconds": 1.77,
+    "failures": 0
+   },
+   {
+    "run": "B0 initial only",
+    "seconds": 1.97,
+    "failures": 0
+   },
+   {
+    "run": "B1 set inclusion",
+    "seconds": 1.68,
+    "failures": 0
+   },
+   {
+    "run": "B1 KB-Bayes",
+    "seconds": 4.43,
+    "failures": 0
+   },
+   {
+    "run": "B1 binary-profile majority",
+    "seconds": 14.78,
+    "failures": 0
+   },
+   {
+    "run": "B1 naive Bayes P2-binary",
+    "seconds": 4.56,
+    "failures": 0
+   },
+   {
+    "run": "B1 naive Bayes P2-binary-agesex",
+    "seconds": 4.6,
+    "failures": 0
+   },
+   {
+    "run": "B1 naive Bayes P2-value",
+    "seconds": 6.48,
+    "failures": 0
+   },
+   {
+    "run": "B1 naive Bayes P2-value-agesex",
+    "seconds": 6.44,
+    "failures": 0
+   },
+   {
+    "run": "B2 seed 0",
+    "seconds": 33.72,
+    "failures": 0
+   },
+   {
+    "run": "B2 seed 1",
+    "seconds": 33.78,
+    "failures": 0
+   },
+   {
+    "run": "B2 seed 2",
+    "seconds": 33.63,
+    "failures": 0
+   },
+   {
+    "run": "B2 seed 3",
+    "seconds": 33.84,
+    "failures": 0
+   },
+   {
+    "run": "B2 seed 4",
+    "seconds": 33.65,
+    "failures": 0
+   },
+   {
+    "run": "B6 P1",
+    "seconds": 28.46,
+    "failures": 0
+   },
+   {
+    "run": "B6 P2-binary",
+    "seconds": 28.69,
+    "failures": 0
+   },
+   {
+    "run": "B6 P2-binary-agesex",
+    "seconds": 28.58,
+    "failures": 0
+   },
+   {
+    "run": "B6 P2-value",
+    "seconds": 39.95,
+    "failures": 0
+   },
+   {
+    "run": "B6 P2-value-agesex",
+    "seconds": 39.85,
+    "failures": 0
+   },
+   {
+    "run": "BED train counts",
+    "seconds": 24.4
+   },
+   {
+    "run": "B-BED",
+    "seconds": 79.61,
+    "failures": 0
+   },
+   {
+    "run": "B-BED-counted",
+    "seconds": 85.2,
+    "failures": 0
+   },
+   {
+    "run": "P1 implicit",
+    "seconds": 31.18,
+    "failures": 0
+   },
+   {
+    "run": "P2-binary implicit",
+    "seconds": 31.6,
+    "failures": 0
+   },
+   {
+    "run": "P2-binary-agesex implicit",
+    "seconds": 31.63,
+    "failures": 0
+   },
+   {
+    "run": "P2-value implicit",
+    "seconds": 43.14,
+    "failures": 0
+   },
+   {
+    "run": "P2-value-agesex implicit",
+    "seconds": 43.18,
+    "failures": 0
+   }
+  ],
+  "subsets": {
+   "T-dedup": {
+    "available": true,
+    "n": 132540
+   },
+   "T-streambench": {
+    "available": true,
+    "n": 1764
+   }
+  }
+ }
+}
